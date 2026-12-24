@@ -14,7 +14,7 @@ Perfect for teams, offices, commuters, and IT operations groups who rely on regu
 * 🤖 **AI-style quick summaries** based on keyword rules
 * 🔴🟡🟢 **Severity markers** for each news headline
 * 🗺️ **Google Maps live traffic** (auto-centered to chosen city)
-* 🔁 **50+ rotating fun facts** to keep updates fresh
+* 🔁 **Rotating fun facts** to keep updates fresh
 * ⏱️ **Fully automated** using GitHub Actions schedule
 * 💸 **Zero server cost** (runs completely on GitHub Actions)
 * 🔌 **Easy plug-and-play setup** with only 1 secret required
@@ -39,20 +39,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run TrafficBot Pro
-        uses: Ramesh0708/trafficbot-pro@v1
+        uses: Ramesh0708/trafficbot-pro@main
         with:
           city: "Pune"   # Change to any city (e.g., Mumbai, Bangalore, New York)
-          webhook: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          teams_webhook_url: ${{ secrets.TEAMS_WEBHOOK_URL }}
 ```
+
+After the next release, pin to that published tag. See [Releases](#releases).
 
 ---
 
 ## 🔧 Inputs
 
-| Input Name | Required | Description                                                       |
-| ---------- | -------- | ----------------------------------------------------------------- |
-| `city`     | ✅ Yes    | City name for traffic updates (e.g., Pune, Mumbai, Delhi, London) |
-| `webhook`  | ✅ Yes    | Microsoft Teams Incoming Webhook URL                              |
+| Input Name | Required | Default | Description |
+| ---------- | -------- | ------- | ----------- |
+| `city` | No | `Pune` | City name for traffic updates (e.g., Pune, Mumbai, Delhi, London) |
+| `teams_webhook_url` | Yes | — | Microsoft Teams Incoming Webhook URL |
+| `enable_creator_spotlight` | No | `no` | Promote the configured YouTube channel (`yes`/`no`) |
+| `youtube_link` | No | `https://youtube.com/@rawbyshivam` | YouTube channel URL used when creator spotlight is enabled |
 
 ---
 
@@ -82,7 +86,7 @@ jobs:
 4. Generates a one-line smart summary
 5. Appends a city-specific Google Maps traffic link
 6. Sends everything to Microsoft Teams using your webhook
-7. Logs archived results for your reference
+7. Prints the composed message in the Actions log
 
 ---
 
@@ -93,7 +97,7 @@ TrafficBot Pro uses GitHub Marketplace built-in branding:
 ```yml
 branding:
   icon: traffic-light
-  color: green
+  color: red
 ```
 
 ---
@@ -110,9 +114,17 @@ That’s it! Your bot is fully automated.
 
 ---
 
+## Releases
+
+The latest published GitHub release is [`v1.0.0`](https://github.com/Ramesh0708/trafficbot-pro/releases/tag/v1.0.0). Current `main` contains the Action implementation and inputs documented above.
+
+Until a new release is cut, pin workflows to `main` or a commit SHA from this repository. After the next release, pin to that tag.
+
+---
+
 ## 📝 License
 
-This project is licensed under the **MIT License**.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
@@ -123,7 +135,7 @@ If you find TrafficBot Pro useful:
 * ⭐ Star the repository
 * 🐙 Share it with your team
 * 💬 Provide feedback to improve it
-* 🔄 Contribute pull requests
+* 🔄 Contribute pull requests — see [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ---
 
