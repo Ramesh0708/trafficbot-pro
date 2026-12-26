@@ -15,16 +15,6 @@ inputs:
     description: "Microsoft Teams Incoming Webhook URL"
     required: true
 
-  enable_creator_spotlight:
-    description: "Promote your YouTube channel (yes/no)"
-    required: false
-    default: "no"
-
-  youtube_link:
-    description: "Link to your YouTube channel"
-    required: false
-    default: "https://youtube.com/@rawbyshivam"
-
 runs:
   using: "composite"
   steps:
@@ -44,7 +34,5 @@ runs:
       run: |
         CITY="${{ inputs.city }}" \
         TEAMS_WEBHOOK_URL="${{ inputs.teams_webhook_url }}" \
-        CREATOR_SPOTLIGHT="${{ inputs.enable_creator_spotlight }}" \
-        YOUTUBE_LINK="${{ inputs.youtube_link }}" \
         python $GITHUB_ACTION_PATH/trafficbot_pro.py
       shell: bash

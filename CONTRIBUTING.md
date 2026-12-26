@@ -39,7 +39,7 @@ CITY="Pune" TEAMS_WEBHOOK_URL="$TEAMS_WEBHOOK_URL" python trafficbot_pro.py
 
 - This repository ships a composite Action (`action.yml`) plus `trafficbot_pro.py`.
 - Consumer workflows belong in the calling repository, typically as `.github/workflows/trafficbot.yml`.
-- Pin third-party Actions to a released version, and pin TrafficBot Pro to a published tag once one matches the inputs you use.
+- Pin third-party Actions to a released version, and pin TrafficBot Pro to `@v2` (or a commit SHA).
 - Store the Teams webhook as a GitHub Actions secret such as `TEAMS_WEBHOOK_URL`.
 - Use `workflow_dispatch` when you need a manual test run in addition to `schedule`.
 
