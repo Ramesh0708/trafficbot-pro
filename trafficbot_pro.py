@@ -8,7 +8,6 @@ Automated multi-city traffic alerts with:
 - Smart summary
 - Rotating fun facts
 - Live traffic map
-- Optional YouTube creator promotion
 """
 
 import os

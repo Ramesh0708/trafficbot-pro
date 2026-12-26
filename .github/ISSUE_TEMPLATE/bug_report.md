@@ -12,14 +12,14 @@ assignees: ""
 
 ## Action ref
 
-<!-- Example: main, a commit SHA, or a release tag such as v1.0.0 -->
+<!-- Example: v2, a commit SHA, or a release tag such as v2.0.0 -->
 
 ## Workflow snippet
 
 <!-- Paste the workflow step. Remove webhook URLs and other secrets. -->
 
 ```yml
-- uses: Ramesh0708/trafficbot-pro@main
+- uses: Ramesh0708/trafficbot-pro@v2
   with:
     city: "Pune"
     teams_webhook_url: ${{ secrets.TEAMS_WEBHOOK_URL }}

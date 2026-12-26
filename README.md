@@ -39,13 +39,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run TrafficBot Pro
-        uses: Ramesh0708/trafficbot-pro@main
+        uses: Ramesh0708/trafficbot-pro@v2
         with:
           city: "Pune"   # Change to any city (e.g., Mumbai, Bangalore, New York)
           teams_webhook_url: ${{ secrets.TEAMS_WEBHOOK_URL }}
 ```
 
-After the next release, pin to that published tag. See [Releases](#releases).
+Pin workflows to the moving `@v2` tag. See [Releases](#releases).
 
 ---
 
@@ -55,8 +55,6 @@ After the next release, pin to that published tag. See [Releases](#releases).
 | ---------- | -------- | ------- | ----------- |
 | `city` | No | `Pune` | City name for traffic updates (e.g., Pune, Mumbai, Delhi, London) |
 | `teams_webhook_url` | Yes | — | Microsoft Teams Incoming Webhook URL |
-| `enable_creator_spotlight` | No | `no` | Promote the configured YouTube channel (`yes`/`no`) |
-| `youtube_link` | No | `https://youtube.com/@rawbyshivam` | YouTube channel URL used when creator spotlight is enabled |
 
 ---
 
@@ -116,9 +114,9 @@ That’s it! Your bot is fully automated.
 
 ## Releases
 
-The latest published GitHub release is [`v1.0.0`](https://github.com/Ramesh0708/trafficbot-pro/releases/tag/v1.0.0). Current `main` contains the Action implementation and inputs documented above.
+The latest published GitHub release is [`v2.0.0`](https://github.com/Ramesh0708/trafficbot-pro/releases/tag/v2.0.0). The moving [`v2`](https://github.com/Ramesh0708/trafficbot-pro/releases/tag/v2) tag tracks the current v2 Action.
 
-Until a new release is cut, pin workflows to `main` or a commit SHA from this repository. After the next release, pin to that tag.
+Pin consumer workflows to `@v2`. Use a commit SHA when you need an immutable pin.
 
 ---
 
@@ -136,12 +134,3 @@ If you find TrafficBot Pro useful:
 * 🐙 Share it with your team
 * 💬 Provide feedback to improve it
 * 🔄 Contribute pull requests — see [CONTRIBUTING.md](CONTRIBUTING.md)
-
----
-
-## 🎥 Creator Spotlight (Optional)
-
-Support Pune-based YouTube creator:
-**[https://youtube.com/@rawbyshivam](https://youtube.com/@rawbyshivam)**
-
----
